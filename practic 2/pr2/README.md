@@ -1,0 +1,1 @@
+Ручной режим: php index.php. Для варианта Composer выполните `composer dump-autoload`, затем в index.php замените require autoload.php на require vendor/autoload.php и удалите отладочный echo из autoload.php. Ошибка для отсутствующего класса: `Class "Shop\\Models\\Order" not found`.

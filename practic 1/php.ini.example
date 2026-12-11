@@ -1,0 +1,4 @@
+; Применить в используемом php.ini и перезапустить сервер
+upload_max_filesize = 20M
+post_max_size = 25M
+max_file_uploads = 10

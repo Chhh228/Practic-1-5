@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);
+abstract class Shape {abstract public function area():float;abstract public function perimeter():float;abstract protected function getName():string;public function describe():string{return sprintf('%s: площадь = %.2f, периметр = %.2f',$this->getName(),$this->area(),$this->perimeter());}}
+class Circle extends Shape {public function __construct(private float $radius){if($radius<=0)throw new InvalidArgumentException();}public function area():float{return pi()*$this->radius**2;}public function perimeter():float{return 2*pi()*$this->radius;}protected function getName():string{return 'Круг';}}
+class Rectangle extends Shape {public function __construct(private float $width,private float $height){if($width<=0||$height<=0)throw new InvalidArgumentException();}public function area():float{return $this->width*$this->height;}public function perimeter():float{return 2*($this->width+$this->height);}protected function getName():string{return 'Прямоугольник';}}
+class Triangle extends Shape {public function __construct(private float $a,private float $b,private float $c){if(min($a,$b,$c)<=0||$a+$b<=$c||$a+$c<=$b||$b+$c<=$a)throw new InvalidArgumentException('Невозможный треугольник');}public function area():float{$p=$this->perimeter()/2;return sqrt($p*($p-$this->a)*($p-$this->b)*($p-$this->c));}public function perimeter():float{return $this->a+$this->b+$this->c;}protected function getName():string{return 'Треугольник';}}
+foreach([new Circle(5),new Rectangle(4,6),new Triangle(3,4,5)] as $shape)echo $shape->describe().PHP_EOL;
+// new Shape() запрещён: класс абстрактный, его абстрактные методы должны быть реализованы наследником.
